@@ -1,3 +1,4 @@
+
 import google.generativeai as genai
 
 genai.configure(api_key="AIzaSyBiN-FV5ED8n2KPhEJcCQ-8E4jrQgoGwqo")
