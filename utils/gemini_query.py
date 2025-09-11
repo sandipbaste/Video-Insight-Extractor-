@@ -1,11 +1,25 @@
+import os
+from dotenv import load_dotenv
 import google.generativeai as genai
 
-genai.configure(api_key="AIzaSyBiN-FV5ED8n2KPhEJcCQ-8E4jrQgoGwqo")
+# Load .env file
+load_dotenv()
 
+# Configure Google Gemini API
+genai.configure(api_key=os.environ.get("GOOGLE_API_KEY"))
+
+# Select Gemini model
 model = genai.GenerativeModel("models/gemini-1.5-flash")
 
 def query_gemini(transcript: str, question: str) -> str:
-    prompt = f"""You are an intelligent assistant. Based on the following video transcript, answer the question accurately. And if the question is empty or string return full transcription
+    """
+    Query Gemini API with a transcript and question.
+    If question is empty, return full transcript.
+    """
+    if not question.strip():
+        return transcript
+
+    prompt = f"""You are an intelligent assistant. Based on the following video transcript, answer the question accurately.
 
 Transcript:
 \"\"\"
