@@ -7,13 +7,14 @@ model = genai.GenerativeModel("models/gemini-1.5-flash")
 
 def query_gemini(transcript: str, question: str) -> str:
     prompt = f"""You are an intelligent assistant. Based on the following video transcript, answer the question accurately. And if the question is empty or string return full transcription
+    - dont send {question} in output 
 
 Transcript:
 \"\"\"
 {transcript}
 \"\"\"
 
-Question: {question}
+
 Answer:"""
 
     try:

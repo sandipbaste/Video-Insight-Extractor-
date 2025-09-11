@@ -1,5 +1,11 @@
 import chainlit as cl
 import requests
+import asyncio
+import sys
+
+if sys.platform.startswith("win"):
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
 
 # Backend FastAPI endpoint
 BACKEND_URL = "http://127.0.0.1:8000/process/"
